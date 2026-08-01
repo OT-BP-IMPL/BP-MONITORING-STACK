@@ -15,7 +15,7 @@ x-extra-hosts: &extra-hosts
 services:
 
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:latest # prometheus, version 3.13.2 (branch: HEAD, revision: bb5dff00cf8fdfbf5c65e0531aa835fa238a43a2)
     container_name: prometheus
     restart: unless-stopped
     <<: *extra-hosts
@@ -33,7 +33,7 @@ services:
     networks: [monitoring]
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:latest   #grafana version 13.1.1
     container_name: grafana
     restart: unless-stopped
     <<: *extra-hosts
@@ -50,7 +50,7 @@ services:
     depends_on: [prometheus]
 
   alertmanager:
-    image: prom/alertmanager:latest
+    image: prom/alertmanager:latest   #version 0.33.1 (branch: HEAD, revision: 2c8da51e03f3dbbed24f9711ca2d76aab4eef9c5)
     container_name: alertmanager
     restart: unless-stopped
     env_file: .env
@@ -69,7 +69,7 @@ services:
     networks: [monitoring]
 
   node-exporter:
-    image: prom/node-exporter:latest
+    image: prom/node-exporter:latest #version 1.12.1 (branch: HEAD, revision: 6044da783597cc3b57aef7580ddcdcff58a4ee99)
     container_name: node-exporter
     restart: unless-stopped
     pid: host
@@ -89,7 +89,7 @@ services:
 
   # ── NEW: cAdvisor — monitors all Docker containers on the host ──────────
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:latest
+    image: gcr.io/cadvisor/cadvisor:latest #cAdvisor version v0.55.1 (f5bec374)
     container_name: cadvisor
     restart: unless-stopped
     privileged: true
@@ -114,7 +114,7 @@ services:
   # ────────────────────────────────────────────────────────────────────────
 
   blackbox-exporter:
-    image: prom/blackbox-exporter:latest
+    image: prom/blackbox-exporter:latest  #version 0.28.0 (branch: HEAD, revision: 5a059bee8d8ffa4e75947c5055fb0abeefc582e6)
     container_name: blackbox-exporter
     restart: unless-stopped
     <<: *extra-hosts
@@ -126,7 +126,7 @@ services:
 
   # ── db-exporter now points to the BuildPiper MySQL on host port 3306 ───
   db-exporter:
-    image: prom/mysqld-exporter:latest
+    image: prom/mysqld-exporter:latest  #version=0.19.0, branch=HEAD, revision=464bc5de74325c3ba85b237561e4b6c0bc3ca6d7
     container_name: db-exporter
     restart: unless-stopped
     env_file: .env
@@ -146,7 +146,7 @@ services:
     networks: [monitoring]
   # ── redis-exporter now points to the BuildPiper Redis on host port 6379 ─
   redis-exporter:
-    image: oliver006/redis_exporter:latest
+    image: oliver006/redis_exporter:latest  # Redis Metrics Exporter v1.88.0
     container_name: redis-exporter
     restart: unless-stopped
     <<: *extra-hosts
