@@ -56,7 +56,7 @@ services:
     env_file: .env
     volumes:
       - ./alertmanager/alertmanager.yaml:/etc/alertmanager/alertmanager.yaml.tmpl:ro
-    entrypoint:latest
+    entrypoint:
       - /bin/sh
       - -c
       - |
@@ -109,7 +109,7 @@ services:
       - '--docker_only=true'
       - '--disable_metrics=hugetlb,percpu,sched,process,oom_event'
     ports:
-      - "8080:8080"
+      - "8081:8080"
     networks: [monitoring]
   # ────────────────────────────────────────────────────────────────────────
 
